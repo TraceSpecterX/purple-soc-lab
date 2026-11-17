@@ -1,0 +1,5 @@
+{"hora": "2026-11-14T20:21:55", "accion": "aceptar", "origen": "10.50.0.31", "destino": "10.50.0.20", "protocolo": "tcp", "puerto_destino": 80}
+{"hora": "2026-11-14T20:22:10", "accion": "aceptar", "origen": "10.50.0.31", "destino": "10.50.0.20", "protocolo": "tcp", "puerto_destino": 80}
+{"hora": "2026-11-14T20:25:40", "accion": "bloquear", "origen": "10.50.0.20", "destino": "10.50.0.31", "protocolo": "tcp", "puerto_destino": 4444}
+{"hora": "2026-11-14T20:26:02", "accion": "bloquear", "origen": "10.50.0.20", "destino": "10.50.0.31", "protocolo": "tcp", "puerto_destino": 4444}
+{"hora": "2026-11-14T20:31:18", "accion": "aceptar", "origen": "10.50.0.20", "destino": "10.50.0.31", "protocolo": "tcp", "puerto_destino": 9001}
