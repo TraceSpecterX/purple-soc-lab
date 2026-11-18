@@ -43,9 +43,9 @@ $p = $_POST['password'] ?? '';
 $sql = "SELECT usuario, departamento FROM cuentas WHERE usuario = '$u' AND password = '$p'";
 ```
 
-Un `usuario` como `' OR '1'='1' -- ` entra sin saber ninguna contraseña. Además, el saludo («Hola, _usuario_») refleja lo consultado, lo que permite encadenar un **UNION** para volcar la tabla de cuentas.
+Un `usuario` como `' OR '1'='1' -- ` entra sin saber ninguna contraseña: la consulta devuelve la primera fila de la tabla, así que la sesión se abre como la cuenta `direccion`. Además, el saludo («Hola, _usuario_») refleja lo consultado, lo que permite encadenar un **UNION** para volcar la tabla de cuentas.
 
-![Intranet tras el bypass](img/portal-intranet.png)
+![Bypass del login: la sesión se abre como la primera cuenta, «direccion»](img/portal-sqli.png)
 
 ### 2 · Command Injection — `pages/estado.php`
 
@@ -72,7 +72,9 @@ $file = $_GET['file'] ?? '';
 $ruta = $base . $file;
 ```
 
-Un `?file=../includes/db.php` sirve cualquier archivo que el servidor pueda leer.
+Un `?file=../../../../etc/passwd` sirve cualquier archivo que el servidor pueda leer.
+
+![Path traversal: descargar.php sirviendo /etc/passwd](img/portal-traversal.png)
 
 ### 4 · LFI — `index.php`
 
@@ -83,6 +85,10 @@ $page = $_GET['page'] ?? 'inicio.php';
 ...
 include "pages/" . $page;
 ```
+
+Un `?page=../../../../etc/passwd` incluye y muestra cualquier fichero del sistema.
+
+![LFI: index.php incluyendo /etc/passwd](img/portal-lfi.png)
 
 ### 5 · XSS reflejado — `pages/noticias.php`
 
@@ -117,5 +123,3 @@ portal/
 ├── assets/              → css, js, fuentes .woff2 autoalojadas
 └── img/                 → capturas del portal en marcha
 ```
-
-> **Nota:** las imágenes de fondo y portadas del portal (PNG de varios MB) no se versionan aquí para no engordar el repo; su aspecto se ve en las capturas de `img/`.
