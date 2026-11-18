@@ -1,0 +1,4 @@
+REPOSITORIO INTERNO - EBRO GAMES (CONFIDENCIAL)
+git clone git@git.ebrogames.com:core/engine.git
+Rama de producción: release/2026-q4
+Acceso restringido al equipo de Programación. NO DISTRIBUIR.

@@ -1,0 +1,363 @@
+/* Ebro Games — dark neon arcade */
+@font-face{font-family:'Orbitron';src:url('../fonts/orbitron-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Rajdhani';src:url('../fonts/rajdhani-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Press Start 2P';src:url('../fonts/pressstart-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --bg:#0a0a14; --surface:#13131f; --border:#28284a;
+  --fg:#eaeaf7; --muted:#9a9ac6; --cyan:#00eaff; --magenta:#ff2bd6;
+  --display:'Orbitron',system-ui,sans-serif; --body:'Rajdhani',system-ui,sans-serif; --pixel:'Press Start 2P',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0; min-height:100vh; color:var(--fg); font-family:var(--body); font-size:18px; line-height:1.55;
+  background:radial-gradient(90% 55% at 50% -10%, color-mix(in srgb,var(--cyan) 10%,transparent), transparent 70%), var(--bg);}
+img{max-width:100%}
+
+.site-header{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;
+  max-width:900px; margin:0 auto; padding:1.3rem 1.2rem; border-bottom:1px solid var(--border);}
+.logo{font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.06em; line-height:1;
+  font-size:clamp(1.4rem,5vw,2rem); color:var(--fg); text-decoration:none;
+  text-shadow:0 0 6px color-mix(in srgb,var(--cyan) 70%,transparent),0 0 20px color-mix(in srgb,var(--cyan) 40%,transparent);}
+.logo span{color:var(--magenta); text-shadow:0 0 7px color-mix(in srgb,var(--magenta) 70%,transparent),0 0 22px color-mix(in srgb,var(--magenta) 40%,transparent);}
+.site-nav{display:flex; flex-wrap:wrap; gap:.4rem 1.3rem;}
+.site-nav a{color:var(--muted); text-decoration:none; font-weight:600; letter-spacing:.02em;}
+.site-nav a:hover{color:var(--cyan);}
+
+.site-main{max-width:900px; margin:0 auto; padding:2rem 1.2rem 3rem; min-width:0;}
+.site-main h2{font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.03em; font-size:clamp(1.4rem,4vw,1.9rem); margin:0 0 1rem;}
+.site-main h3{font-family:var(--display); font-weight:700; font-size:1.1rem; margin:0 0 .3rem;}
+.site-main p{color:var(--muted); max-width:60ch;}
+.site-main a{color:var(--cyan);}
+
+.hero .eyebrow{font-family:var(--pixel); font-size:.6rem; color:var(--cyan); letter-spacing:.06em;}
+.hero h1{font-family:var(--display); font-weight:700; text-transform:uppercase; font-size:clamp(1.8rem,6vw,2.8rem); line-height:1.05; margin:.6rem 0 .8rem;}
+.hero h1 em{font-style:normal; color:var(--cyan);}
+.btn{font-family:var(--pixel); font-size:.7rem; text-transform:uppercase; color:var(--bg); background:var(--cyan); border:none; border-radius:6px; padding:.85rem 1.1rem; text-decoration:none; display:inline-block; box-shadow:0 0 18px -4px var(--cyan);}
+.btn:hover{background:#fff;}
+
+ul.games{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem;}
+ul.games li{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.2rem; min-width:0;}
+.tag{font-family:var(--pixel); font-size:.5rem; letter-spacing:.04em; padding:.32em .5em; border-radius:4px; margin-left:.4rem; color:var(--bg);}
+.tag.cy{background:var(--cyan);} .tag.mg{background:var(--magenta);}
+
+.site-footer{max-width:900px; margin:0 auto; padding:1.3rem 1.2rem; border-top:1px solid var(--border); color:var(--muted); font-size:.95rem;}
+
+/* Tarjetas de juego clicables */
+ul.games a{text-decoration:none; color:inherit; display:block; height:100%;}
+ul.games li{transition:border-color .15s, transform .15s;}
+ul.games li:hover{border-color:var(--cyan); transform:translateY(-2px);}
+
+/* Ficha de juego */
+.back{display:inline-block; margin-bottom:1rem; color:var(--muted); text-decoration:none; font-weight:600;}
+.back:hover{color:var(--cyan);}
+.game-detail .eyebrow{font-family:var(--pixel); font-size:.58rem; color:var(--magenta); letter-spacing:.06em;}
+.game-detail h1{font-family:var(--display); font-weight:700; text-transform:uppercase; font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.05; margin:.5rem 0 .8rem;}
+.game-detail .lead{color:var(--fg); font-size:1.15rem; max-width:60ch;}
+.confid{color:var(--magenta); font-family:var(--pixel); font-size:.55rem; letter-spacing:.04em; margin-top:1rem;}
+.shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.8rem; margin:1.4rem 0;}
+.shot{aspect-ratio:16/10; border-radius:10px; border:1px solid var(--border); display:flex; align-items:flex-end; padding:.55rem;
+  font-family:var(--pixel); font-size:.5rem; color:var(--fg); line-height:1.4;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 6px, rgba(255,255,255,.035) 6px 7px),
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(255,255,255,.035) 6px 7px),
+    linear-gradient(135deg, color-mix(in srgb,var(--cyan) 28%, var(--surface)), color-mix(in srgb,var(--magenta) 28%, var(--surface)));}
+
+/* Noticias (cronologia) */
+ul.news{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:1.1rem;}
+ul.news li{border-left:2px solid var(--border); padding:.1rem 0 .1rem 1rem;}
+ul.news time{font-family:var(--pixel); font-size:.55rem; color:var(--cyan); display:block; margin-bottom:.35rem;}
+ul.news p{margin:0; color:var(--fg);}
+
+/* Caratula de juego */
+.cover{width:100%; aspect-ratio:16/10; border-radius:12px; border:1px solid var(--border); overflow:hidden; margin:0 0 1.2rem; background:var(--surface);}
+.cover img{width:100%; height:100%; object-fit:cover; display:block;}
+/* Tiendas */
+ul.stores{display:flex; flex-wrap:wrap; gap:.5rem; margin:1.2rem 0 0; list-style:none; padding:0;}
+ul.stores li{font-family:var(--pixel); font-size:.5rem; letter-spacing:.03em; color:var(--cyan); border:1px solid var(--cyan); border-radius:5px; padding:.5em .6em;}
+ul.stores li.soon{color:var(--magenta); border-color:var(--magenta);}
+
+/* --- Portadas de juego: mostrar completas, sin recortar --- */
+.game-detail .cover{ aspect-ratio:auto; height:auto; overflow:visible; }
+.game-detail .cover img{ display:block; width:100%; height:auto; object-fit:contain; }
+
+/* --- Hero home: imagen cinematografica a pantalla completa --- */
+html, body{ overflow-x: hidden; }
+.hero{
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: clamp(360px, 62vh, 620px);
+  padding: clamp(3rem,10vh,7rem) clamp(1.5rem,6vw,5rem) clamp(2rem,6vh,4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  background:
+    linear-gradient(90deg, rgba(10,10,20,.94) 0%, rgba(10,10,20,.70) 40%, rgba(10,10,20,.20) 72%, rgba(10,10,20,.10) 100%),
+    linear-gradient(0deg, rgba(10,10,20,.80) 0%, rgba(10,10,20,0) 50%),
+    url("/assets/img/hero-delta.png") center center / cover no-repeat;
+}
+.hero .eyebrow, .hero h1, .hero p{ position: relative; max-width: 620px; }
+.hero p{ color:#d9d9f2; }
+
+/* --- Boton del hero: translucido, texto visible, brillo al pasar el raton --- */
+.hero .btn{
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  color: var(--cyan);
+  border: 1px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  box-shadow: none;
+  text-shadow: none;
+  transition: background .2s ease, color .2s ease, text-shadow .2s ease, box-shadow .2s ease;
+}
+.hero .btn:hover{
+  background: color-mix(in srgb, var(--cyan) 24%, transparent);
+  color: #fff;
+  text-shadow: 0 0 8px var(--cyan), 0 0 18px color-mix(in srgb, var(--cyan) 60%, transparent);
+  box-shadow: 0 0 20px -6px var(--cyan);
+}
+
+/* --- Intranet: login y panel --- */
+.login-form{ display:flex; flex-direction:column; gap:1rem; max-width:360px; margin-top:1.4rem; }
+.login-form label{ display:flex; flex-direction:column; gap:.4rem; font-weight:600; color:var(--muted); }
+.login-form input{ background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  padding:.7rem .9rem; color:var(--fg); font-family:var(--font-body); font-size:1rem; }
+.login-form input:focus{ outline:none; border-color:var(--cyan);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--cyan) 30%, transparent); }
+.login-error{ color:var(--magenta); font-weight:600; }
+.intranet .lead a{ color:var(--cyan); }
+table.dir{ width:100%; border-collapse:collapse; margin:1rem 0 2rem; font-size:.95rem; }
+table.dir th, table.dir td{ text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--border); }
+table.dir thead th{ font-family:var(--font-pixel); font-size:.55rem; color:var(--cyan); letter-spacing:.04em; }
+table.dir tbody tr:hover{ background:var(--surface); }
+.confid-list{ list-style:none; padding:0; display:grid; gap:.6rem; margin:1rem 0; }
+.confid-list a{ color:var(--magenta); font-weight:600; }
+
+/* --- Catalogo de juegos con miniaturas --- */
+.catalogo .games{ list-style:none; padding:0; display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.2rem; margin-top:1.4rem; }
+.game-card{ min-width:0; }
+.game-card a{ display:block; text-decoration:none; background:var(--surface);
+  border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.game-card a:hover{ transform:translateY(-4px); border-color:var(--cyan);
+  box-shadow:0 10px 30px -12px var(--cyan); }
+.game-card img{ display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+.game-card h3{ font-family:var(--font-display); font-weight:600; font-size:1rem; color:var(--fg);
+  margin:0; padding:.8rem 1rem 1rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+
+/* --- Login como tarjeta centrada --- */
+.login{ max-width:420px; margin:3rem auto; background:var(--surface);
+  border:1px solid var(--border); border-radius:14px; padding:2rem 2rem 2.2rem; text-align:center; }
+.login h1{ font-size:1.6rem; margin-top:.3rem; }
+.login .login-form{ max-width:none; margin-top:1.2rem; }
+.login .login-form label{ text-align:left; }
+
+/* --- Menu: seccion activa --- */
+.site-nav a.active{ color:var(--cyan); text-shadow:0 0 8px color-mix(in srgb,var(--cyan) 55%, transparent); }
+
+/* --- Tabla intranet: filas alternas --- */
+table.dir tbody tr:nth-child(even){ background:color-mix(in srgb, var(--surface) 55%, transparent); }
+
+/* --- Noticias: timeline con linea y puntos --- */
+.news{ list-style:none; padding:0; margin-left:.4rem; }
+.news li{ position:relative; padding:0 0 1.4rem 1.5rem; border-left:2px solid var(--border); }
+.news li:last-child{ border-left-color:transparent; padding-bottom:0; }
+.news li::before{ content:""; position:absolute; left:-6px; top:.35rem; width:10px; height:10px;
+  border-radius:50%; background:var(--cyan); box-shadow:0 0 8px color-mix(in srgb,var(--cyan) 60%, transparent); }
+.news time{ display:block; font-family:var(--font-pixel); font-size:.55rem; color:var(--cyan);
+  letter-spacing:.04em; margin-bottom:.35rem; }
+.news p{ margin:0; }
+
+/* --- Footer: enlaces rapidos --- */
+.footer-nav{ display:flex; flex-wrap:wrap; gap:.4rem 1.3rem; margin-bottom:.8rem; }
+.footer-nav a{ color:var(--muted); text-decoration:none; font-weight:600; font-size:.92rem; }
+.footer-nav a:hover{ color:var(--cyan); }
+
+/* --- Fondos cinematograficos por seccion --- */
+body.pg-juegos, body.pg-noticias, body.pg-intranet{
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+body.pg-juegos{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.86), rgba(8,8,16,.86)),
+                    url("/assets/img/bg-juegos.png");
+}
+body.pg-noticias{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.70), rgba(8,8,16,.86)),
+                    url("/assets/img/bg-noticias.png");
+}
+body.pg-intranet{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.70), rgba(8,8,16,.86)),
+                    url("/assets/img/bg-intranet.png");
+}
+
+/* --- Ajuste final de fondos (este manda sobre los anteriores) --- */
+body.pg-juegos, body.pg-noticias, body.pg-intranet{
+  background-attachment: fixed; background-repeat: no-repeat;
+  background-size: cover; background-position: center;
+}
+body.pg-juegos{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.50), rgba(8,8,16,.75)),
+                    url("/assets/img/bg-juegos.png");
+}
+body.pg-noticias{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.50), rgba(8,8,16,.75)),
+                    url("/assets/img/bg-noticias.png");
+}
+body.pg-intranet{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.50), rgba(8,8,16,.75)),
+                    url("/assets/img/bg-intranet.png");
+}
+
+/* --- Ajuste final de fondos (este manda sobre los anteriores) --- */
+body.pg-juegos, body.pg-noticias, body.pg-intranet{
+  background-attachment: fixed; background-repeat: no-repeat;
+  background-size: cover; background-position: center;
+}
+body.pg-juegos{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.25), rgba(8,8,16,.50)),
+                    url("/assets/img/bg-juegos.png");
+}
+body.pg-noticias{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.25), rgba(8,8,16,.50)),
+                    url("/assets/img/bg-noticias.png");
+}
+body.pg-intranet{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.25), rgba(8,8,16,.50)),
+                    url("/assets/img/bg-intranet.png");
+}
+
+/* --- Ajuste final de fondos (este manda sobre los anteriores) --- */
+body.pg-juegos, body.pg-noticias, body.pg-intranet{
+  background-attachment: fixed; background-repeat: no-repeat;
+  background-size: cover; background-position: center;
+}
+body.pg-juegos{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.10), rgba(8,8,16,.35)),
+                    url("/assets/img/bg-juegos.png");
+}
+body.pg-noticias{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.10), rgba(8,8,16,.35)),
+                    url("/assets/img/bg-noticias.png");
+}
+body.pg-intranet{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.10), rgba(8,8,16,.35)),
+                    url("/assets/img/bg-intranet.png");
+}
+
+/* --- Salida de la herramienta de estado --- */
+.cmd-output{
+  background:#070710; border:1px solid var(--border); border-radius:8px;
+  padding:1rem; margin-top:1.2rem; color:var(--fg);
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.85rem;
+  white-space:pre-wrap; word-break:break-word; overflow-x:auto; max-width:100%;
+}
+
+/* --- Navegacion rapida dentro de la intranet --- */
+html{ scroll-behavior:smooth; }
+.intra-nav{ display:flex; flex-wrap:wrap; gap:.5rem .8rem; margin:1rem 0 1.5rem; }
+.intra-nav a{ font-family:var(--font-pixel); font-size:.5rem; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--cyan); text-decoration:none; border:1px solid color-mix(in srgb,var(--cyan) 45%, transparent);
+  border-radius:6px; padding:.5em .7em; }
+.intra-nav a:hover{ background:color-mix(in srgb,var(--cyan) 15%, transparent); color:#fff; }
+
+/* --- Fondo intranet (ya logueado) --- */
+body.pg-intranet-in{
+  background-attachment: fixed; background-repeat:no-repeat;
+  background-size:cover; background-position:center;
+  background-image: linear-gradient(180deg, rgba(8,8,16,.25), rgba(8,8,16,.50)),
+                    url("/assets/img/bg-intranet-in.png");
+}
+
+/* --- Fix: fondo intranet logueado (override + cache-bust) --- */
+body.pg-intranet-in{
+  background-attachment: fixed; background-repeat:no-repeat;
+  background-size:cover; background-position:center;
+  background-image: linear-gradient(180deg, rgba(8,8,16,.25), rgba(8,8,16,.50)),
+                    url("/assets/img/bg-intranet-in.png?v=2");
+}
+/* Cabeceras del directorio mas legibles */
+table.dir thead th{ font-family: var(--font-body); font-weight:700; font-size:.8rem; letter-spacing:.06em; }
+
+/* --- Fondos de ficha de juego (ilustraciones propias; capa oscura abajo para el texto) --- */
+body.pg-odyssey, body.pg-fangar, body.pg-delta{
+  background-attachment: fixed; background-repeat:no-repeat;
+  background-size:cover; background-position:center;
+}
+body.pg-odyssey{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.00) 0%, rgba(8,8,16,.35) 55%, rgba(8,8,16,.78) 100%),
+                    url("/assets/img/fondo-odyssey.png");
+}
+body.pg-fangar{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.00) 0%, rgba(8,8,16,.35) 55%, rgba(8,8,16,.78) 100%),
+                    url("/assets/img/fondo-fangar.png");
+}
+body.pg-delta{
+  background-image: linear-gradient(180deg, rgba(8,8,16,.00) 0%, rgba(8,8,16,.35) 55%, rgba(8,8,16,.78) 100%),
+                    url("/assets/img/fondo-delta.png");
+}
+
+body.pg-mosquito{
+  background-attachment: fixed; background-repeat:no-repeat;
+  background-size:cover; background-position:center;
+  background-image: linear-gradient(180deg, rgba(8,8,16,.00) 0%, rgba(8,8,16,.35) 55%, rgba(8,8,16,.78) 100%),
+                    url("/assets/img/fondo-mosquito.png");
+}
+
+/* --- Legibilidad en fichas de juego: cabecera oscura y panel de contenido --- */
+body.pg-mosquito .site-header, body.pg-odyssey .site-header,
+body.pg-fangar .site-header, body.pg-delta .site-header{
+  background: rgba(10,10,20,.82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+}
+body.pg-mosquito .site-main, body.pg-odyssey .site-main,
+body.pg-fangar .site-main, body.pg-delta .site-main{
+  background: rgba(10,10,20,.78);
+  border: 1px solid rgba(0,234,255,.18);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  padding: 2rem 1.6rem 2.6rem;
+  margin-top: 1.5rem; margin-bottom: 2rem;
+}
+
+/* --- Portada: cabecera flotante sobre la imagen, igual que en las fichas --- */
+body.pg-inicio .site-header{
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(10,10,20,.82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+}
+
+/* --- Cabecera: se desvanece al bajar y reaparece al subir (todas las páginas) --- */
+body .site-header{
+  transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease, opacity .35s ease, transform .35s ease;
+}
+body .site-header.is-hidden{
+  opacity: 0; transform: translateY(-14px); pointer-events: none;
+}
+
+/* --- Sobre nosotros: fondo y panel de lectura (igual que las fichas) --- */
+body.pg-sobre{
+  background-attachment: fixed; background-repeat:no-repeat;
+  background-size:cover; background-position:center;
+  background-image: linear-gradient(180deg, rgba(8,8,16,.00) 0%, rgba(8,8,16,.35) 55%, rgba(8,8,16,.78) 100%),
+                    url("/assets/img/bg-noticias.png");
+}
+body.pg-sobre .site-header{
+  background: rgba(10,10,20,.82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+}
+body.pg-sobre .site-main{
+  background: rgba(10,10,20,.78);
+  border: 1px solid rgba(0,234,255,.18);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  padding: 2rem 1.6rem 2.6rem;
+  margin-top: 1.5rem; margin-bottom: 2rem;
+}

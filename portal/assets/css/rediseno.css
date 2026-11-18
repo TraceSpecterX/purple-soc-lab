@@ -1,0 +1,212 @@
+/* ==========================================================
+   Ebro Games · Rediseño público (R3): estilo cinematográfico
+   Se carga después de style.css y sobrescribe lo necesario.
+   Paleta: cian #00eaff + magenta #ff2bd6 sobre fondo oscuro.
+   ========================================================== */
+
+/* --- Cabecera fija con fondo al hacer scroll --- */
+.site-header{
+  position: sticky; top: 0; z-index: 50;
+  max-width: none; padding: 1rem clamp(1.2rem, 4vw, 3rem);
+  border-bottom: 1px solid transparent;
+  transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+}
+.site-header.is-scrolled{
+  background: rgba(10,10,20,.82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+}
+.site-nav a{ font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* --- Portada de la home: pantalla completa --- */
+body.pg-inicio .site-main{ max-width: none; padding: 0; }
+body.pg-inicio .site-footer{ max-width: none; }
+
+.cine{
+  position: relative; overflow: hidden;
+  min-height: clamp(560px, 92vh, 920px);
+  display: flex; align-items: flex-end;
+  padding: 0 clamp(1.2rem, 6vw, 5rem) clamp(3.5rem, 11vh, 6.5rem);
+  background:
+    linear-gradient(90deg, rgba(10,10,20,.82) 0%, rgba(10,10,20,.45) 45%, rgba(10,10,20,.00) 80%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(10,10,20,0) 42%),
+    url("/assets/img/hero.webp") center center / cover no-repeat;
+}
+.cine-content{ max-width: 760px; }
+.cine-title{
+  font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.4rem, 8vw, 6.4rem); line-height: .92; letter-spacing: .02em;
+  margin: .5rem 0 1.1rem;
+  text-shadow: 0 0 26px rgba(0,234,255,.25);
+}
+.cine-title em{
+  font-style: normal; display: block; color: var(--cyan); font-size: .6em; white-space: nowrap;
+  text-shadow: 0 0 12px rgba(0,234,255,.6), 0 0 42px rgba(0,234,255,.35);
+}
+.cine-lead{ max-width: 52ch; color: #d9d9f2; font-size: clamp(1.05rem, 1.6vw, 1.25rem); margin: 0 0 1.6rem; }
+.cine-actions{ display: flex; flex-wrap: wrap; gap: .8rem; }
+.scroll-cue{
+  position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%);
+  color: var(--cyan); text-decoration: none; font-size: 1.5rem; line-height: 1;
+  animation: eg-bob 1.8s ease-in-out infinite;
+}
+@keyframes eg-bob{ 0%,100%{ transform: translate(-50%,0); } 50%{ transform: translate(-50%,6px); } }
+
+/* Eyebrows y botones de la portada */
+.eyebrow{ font-family: var(--pixel); font-size: .6rem; letter-spacing: .08em; color: var(--cyan); margin: 0; }
+.eyebrow.mg{ color: var(--magenta); }
+.btn{ font-size: .75rem; padding: .95rem 1.4rem; letter-spacing: .04em; transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
+/* Mas especificidad que ".site-main a" (color cian) para que el texto del boton se lea */
+.site-main .btn{ color: var(--bg); }
+.site-main .btn:hover{ background: #fff; color: var(--bg); box-shadow: 0 0 22px -4px var(--cyan); }
+.site-main .btn-ghost{
+  background: color-mix(in srgb, var(--bg) 40%, transparent); color: var(--fg);
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); box-shadow: none;
+}
+.site-main .btn-ghost:hover{ background: var(--fg); color: var(--bg); box-shadow: none; }
+
+/* --- Cifras --- */
+.strip{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border); border-block: 1px solid var(--border);
+}
+.strip > div{ background: var(--bg); padding: 1.5rem 1rem; text-align: center; }
+.strip b{ display: block; font-family: var(--display); font-size: clamp(1.7rem, 4vw, 2.5rem); color: var(--cyan); line-height: 1.1; }
+.strip span{ color: var(--muted); font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+
+/* --- Secciones --- */
+.wrap{ max-width: 1140px; margin: 0 auto; padding: clamp(3rem, 8vh, 5rem) clamp(1.2rem, 4vw, 2rem); }
+.sec-title{
+  font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.05; margin: .4rem 0 .6rem; color: var(--fg);
+}
+.sec-title em{ font-style: normal; color: var(--magenta); }
+.sec-lead{ color: var(--muted); max-width: 60ch; margin: 0 0 2rem; font-size: 1.1rem; }
+.link-arrow{
+  display: inline-block; margin-top: 1.2rem; font-family: var(--display); font-size: .85rem;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); text-decoration: none;
+}
+.link-arrow:hover{ color: #fff; text-shadow: 0 0 10px var(--cyan); }
+
+/* --- Escaparate de juegos: portada completa arriba, datos debajo --- */
+.showcase{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; }
+.showcase-card{
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 14px; border: 1px solid var(--border);
+  background: var(--surface); text-decoration: none; color: var(--fg);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.showcase-card .art{ overflow: hidden; background: #070710; }
+.showcase-card img{
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  object-fit: contain; transition: transform .6s ease;
+}
+.showcase-card .info{ padding: 1rem 1.1rem 1.2rem; }
+.showcase-card h3{ font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; margin: .6rem 0 .25rem; }
+.showcase-card p{ margin: 0; color: #cfcfe8; font-size: .95rem; }
+.showcase-card .tag{ font-size: .62rem; padding: .45em .65em; margin-left: 0; }
+.showcase-card:hover{ border-color: var(--cyan); box-shadow: 0 16px 40px -18px var(--cyan); transform: translateY(-3px); }
+.showcase-card:hover img{ transform: scale(1.03); }
+
+/* --- Banda de teaser --- */
+.teaser{
+  position: relative; display: flex; align-items: center; min-height: clamp(380px, 64vh, 620px);
+  border-block: 1px solid var(--border);
+  background:
+    linear-gradient(90deg, rgba(10,10,20,.84) 0%, rgba(10,10,20,.35) 65%, rgba(10,10,20,.10) 100%),
+    url("/assets/img/teaser-delta.webp") center center / cover no-repeat;
+}
+.teaser .wrap{ width: 100%; }
+.teaser h2{
+  font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.9rem, 5vw, 3.4rem); line-height: 1.04; margin: .6rem 0 .8rem; max-width: 16ch;
+}
+.teaser p{ max-width: 46ch; color: #d9d9f2; font-size: 1.1rem; margin: 0; }
+
+/* --- Nuestros juegos: franja del mapa de los clanes a todo el ancho; la caja con borde es translúcida --- */
+.juegos-band{ background: linear-gradient(90deg, rgba(10,10,20,.6) 0%, rgba(10,10,20,.35) 65%, rgba(10,10,20,.15) 100%), url("/assets/img/mapa-clanes.webp") center center / 100% 100% no-repeat; }
+#juegos{ position: relative; border: 1px solid var(--border); border-radius: 16px; padding: 2.2rem 1.6rem; background: rgba(10,10,20,.4); }
+
+/* --- Sobre nosotros: historia, ideas, objetivos y publico --- */
+/* Fondo: estudio.webp con capa oscura para leer el texto */
+.sobre{ position: relative; background: linear-gradient(180deg, var(--bg) 0%, rgba(10,10,20,0) 25%), linear-gradient(90deg, rgba(10,10,20,.6) 0%, rgba(10,10,20,.35) 65%, rgba(10,10,20,.15) 100%), url("/assets/img/estudio.webp") center center / cover no-repeat; border-top: 1px solid var(--border); }
+.sobre .sec-lead{ color: #d9d9f2; max-width: 68ch; }
+.sobre .sec-lead strong{ color: var(--cyan); font-weight: 700; }
+.sobre-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2.2rem; }
+.sobre-card{ background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--cyan); border-radius: 12px; padding: 1.3rem 1.3rem 1.4rem; }
+.sobre-card h3{ font-family: var(--display); text-transform: uppercase; font-size: 1rem; letter-spacing: .04em; margin: 0 0 .6rem; color: var(--fg); }
+.sobre-card p{ margin: 0; font-size: 1rem; }
+
+/* --- Pantalla de carga (solo portada, una vez por sesión) --- */
+.splash{
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+  background: #05050b; transition: opacity .6s ease, visibility .6s ease;
+}
+.splash.done{ opacity: 0; visibility: hidden; }
+.splash-logo{
+  font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2rem, 7vw, 3.6rem); color: var(--fg);
+  text-shadow: 0 0 8px rgba(0,234,255,.6), 0 0 26px rgba(0,234,255,.35);
+  animation: eg-splash-in .9s ease both;
+}
+.splash-logo span{ color: var(--magenta); text-shadow: 0 0 8px rgba(255,43,214,.6), 0 0 26px rgba(255,43,214,.35); }
+.splash-bar{ width: min(260px, 60vw); height: 3px; border-radius: 3px; overflow: hidden; background: var(--border); }
+.splash-bar i{
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  animation: eg-splash-bar 1.5s ease forwards;
+}
+@keyframes eg-splash-in{ from{ opacity: 0; letter-spacing: .3em; } to{ opacity: 1; letter-spacing: .08em; } }
+@keyframes eg-splash-bar{ to{ width: 100%; } }
+
+/* --- Revelado al hacer scroll (solo si hay JavaScript) --- */
+.js .reveal{ opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.js .reveal.in{ opacity: 1; transform: none; }
+
+/* --- Noticias: portada del juego en la entrada --- */
+.news-cover{ display: block; width: 100%; max-width: 360px; height: auto; border-radius: 10px; border: 1px solid var(--border); margin-top: .8rem; }
+
+/* --- Adaptación a móvil --- */
+@media (max-width: 640px){
+  .site-header{ padding: .9rem 1.1rem; }
+  .cine{ min-height: 80vh; padding-bottom: 4.2rem; }
+  .cine-actions .btn{ flex: 1 1 100%; text-align: center; }
+  .strip{ grid-template-columns: 1fr; }
+  .strip > div{ padding: 1.1rem; }
+  .teaser{ background-position: 62% center; }
+  .sobre-grid{ grid-template-columns: 1fr; }
+}
+
+/* --- Usuarios que prefieren menos movimiento --- */
+@media (prefers-reduced-motion: reduce){
+  .scroll-cue, .splash-logo, .splash-bar i{ animation: none; }
+  .splash-bar i{ width: 100%; }
+  .js .reveal{ opacity: 1; transform: none; transition: none; }
+  .showcase-card img, .showcase-card, .btn{ transition: none; }
+  .showcase-card:hover{ transform: none; }
+}
+
+/* --- Contenido de la intranet (ya logueado): caja con borde y fondo translúcido para leer el texto --- */
+body.pg-intranet-in .intranet{ background: rgba(10,10,20,.55); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem clamp(1.2rem, 3vw, 2.4rem); }
+
+/* --- Fondo intranet (ya logueado): historia.webp con capa oscura para leer el texto.
+   Sustituye al bg-intranet-in.png de style.css (este archivo se carga después). --- */
+body.pg-intranet-in{
+  background-attachment: fixed; background-repeat: no-repeat;
+  background-size: cover; background-position: center;
+  background-image: linear-gradient(180deg, rgba(8,8,16,.45), rgba(8,8,16,.60)),
+                    url("/assets/img/historia.webp");
+}
+
+/* Teaser de Delta Vendetta en la intranet */
+.teaser-video{display:block;width:100%;max-width:720px;aspect-ratio:16/9;background:#000;border:1px solid var(--border);border-radius:12px;margin:.6rem 0 1.4rem;}
+
+/* --- Juegos y noticias: contenido en caja con borde, igual que la intranet --- */
+body.pg-juegos .site-main, body.pg-noticias .site-main{
+  background: rgba(10,10,20,.55); border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.8rem clamp(1.2rem, 3vw, 2.4rem); margin-top: 1.5rem; margin-bottom: 2rem;
+}
+
+/* --- Nacidos en el Delta: caja con borde, igual que la intranet --- */
+.sobre .wrap{ background: rgba(10,10,20,.55); border: 1px solid var(--border); border-radius: 16px; margin-block: clamp(1.5rem, 4vh, 3rem); }
