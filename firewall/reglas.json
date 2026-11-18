@@ -1,0 +1,31 @@
+{
+  "politica_por_defecto": "aceptar",
+  "reglas": [
+    {
+      "nombre": "web-kali-portal-80",
+      "origen": "10.50.0.30",
+      "destino": "10.50.0.20",
+      "protocolo": "tcp",
+      "puerto_destino": 80,
+      "accion": "bloquear"
+    },
+    {
+      "origen": "10.50.0.30",
+      "accion": "bloquear"
+    },
+    {
+      "nombre": "egress-revshell",
+      "origen": "10.50.0.20",
+      "protocolo": "tcp",
+      "puerto_destino": 2121,
+      "accion": "bloquear"
+    },
+    {
+      "nombre": "exfil-ubuntu-kali",
+      "origen": "10.50.0.20",
+      "protocolo": "tcp",
+      "puerto_destino": 4444,
+      "accion": "bloquear"
+    }
+  ]
+}

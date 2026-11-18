@@ -1,0 +1,17 @@
+[Unit]
+Description=Motor de firewall de Ebro Games (NFQUEUE) en el honeypot
+After=network-online.target cowrie.service nginx.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ebro-firewall
+# Solo las conexiones NUEVAS a Cowrie (2222) y a la web (80 y 443) pasan por el motor.
+# --queue-bypass: si el motor está parado, el tráfico pasa (el honeypot sigue recogiendo datos).
+# Se quita la regla antigua (solo 2222) si existe y se añade la nueva sin duplicarla.
+ExecStartPre=/bin/sh -c 'iptables -D INPUT -p tcp --dport 2222 -m conntrack --ctstate NEW -j NFQUEUE --queue-num 0 --queue-bypass 2>/dev/null; true'
+ExecStartPre=/bin/sh -c 'iptables -C INPUT -p tcp -m multiport --dports 2222,80,443 -m conntrack --ctstate NEW -j NFQUEUE --queue-num 0 --queue-bypass 2>/dev/null || iptables -I INPUT -p tcp -m multiport --dports 2222,80,443 -m conntrack --ctstate NEW -j NFQUEUE --queue-num 0 --queue-bypass'
+ExecStart=/opt/ebro-firewall/venv/bin/python -u firewall.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+# IPs o redes que el generador nunca bloquea (una por línea).
+# En el honeypot se añade aquí la IP pública de casa. No se versiona con la IP real.
+127.0.0.0/8
+10.0.0.0/8

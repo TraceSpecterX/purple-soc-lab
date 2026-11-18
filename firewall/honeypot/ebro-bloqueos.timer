@@ -1,0 +1,10 @@
+[Unit]
+Description=Generar bloqueos de Ebro Games cada 15 minutos
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=15min
+Unit=ebro-bloqueos.service
+
+[Install]
+WantedBy=timers.target

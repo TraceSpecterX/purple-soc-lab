@@ -1,0 +1,7 @@
+[Unit]
+Description=Generar bloqueos de Ebro Games desde los logs de Cowrie
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ebro-firewall
+ExecStart=/opt/ebro-firewall/venv/bin/python generar-bloqueos.py --aplicar --reiniciar
