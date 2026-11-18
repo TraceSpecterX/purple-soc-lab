@@ -1,0 +1,8 @@
+<!-- Ruta: añadido al final de /var/ossec/etc/ossec.conf (agente de ubuntu-victima) -->
+<!-- Ebro Games · Fase 5: FIM con who-data (activos y claves SSH) -->
+<ossec_config>
+  <syscheck>
+    <directories check_all="yes" whodata="yes">/srv/ebro-games</directories>
+    <directories check_all="yes" whodata="yes" restrict="authorized_keys$">/home,/root</directories>
+  </syscheck>
+</ossec_config>

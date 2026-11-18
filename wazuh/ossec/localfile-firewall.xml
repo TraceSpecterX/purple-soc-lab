@@ -1,0 +1,6 @@
+<!-- Ebro Games · Fase 8 · Lectura de firewall.log por el agente Wazuh.
+     Va dentro de <ossec_config> en /var/ossec/etc/ossec.conf (Ubuntu), junto a los demás <localfile>. -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/home/socadmin/home-soc-lab/firewall/firewall.log</location>
+  </localfile>

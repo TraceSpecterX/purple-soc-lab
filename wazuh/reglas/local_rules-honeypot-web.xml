@@ -1,0 +1,40 @@
+<!-- Ruta: añadido al final de /var/ossec/etc/rules/local_rules.xml (manager) -->
+<!-- Ebro Games · Fase 9.G: señuelos del honeypot web (decodificador web-accesslog de Wazuh) -->
+<!-- Padres 31100 (acceso web) y 31101 (errores 4xx): los logins señuelo responden 401. -->
+<!-- Los ataques (traversal, SQLi, comandos) ya los cubren las reglas 100130-100135 de la fase 8. -->
+<group name="ebro_games,honeypot,web,">
+
+  <rule id="100210" level="8">
+    <if_sid>31100, 31101</if_sid>
+    <url type="pcre2">^/(intranet/acceso|admin/acceso|login\.php|wp-login\.php|phpmyadmin/?)\?.+</url>
+    <description>Honeypot web: credenciales enviadas a un login señuelo ($(url))</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+  <rule id="100211" level="7">
+    <if_sid>31100, 31101</if_sid>
+    <url type="pcre2">^/intranet/confidencial/</url>
+    <description>Honeypot web: acceso a la carpeta señuelo de material confidencial ($(url))</description>
+    <mitre><id>T1083</id></mitre>
+  </rule>
+
+  <rule id="100212" level="5">
+    <if_sid>31100, 31101</if_sid>
+    <url type="pcre2">^/(admin|login\.php|wp-login\.php|wp-admin|phpmyadmin)</url>
+    <description>Honeypot web: visita a una ruta señuelo ($(url))</description>
+  </rule>
+
+  <rule id="100213" level="4">
+    <if_sid>31100, 31101</if_sid>
+    <url type="pcre2">^/robots\.txt</url>
+    <description>Honeypot web: lectura de robots.txt</description>
+  </rule>
+
+  <rule id="100214" level="10" frequency="5" timeframe="120" ignore="60">
+    <if_matched_sid>100210</if_matched_sid>
+    <same_source_ip />
+    <description>Honeypot web: fuerza bruta contra los logins señuelo (5 intentos en 2 minutos)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+</group>

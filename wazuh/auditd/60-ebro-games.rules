@@ -1,0 +1,12 @@
+## Ruta: /etc/audit/rules.d/60-ebro-games.rules (ubuntu-victima)
+## Cargar en caliente SIN borrar las reglas de Wazuh: sudo auditctl -R <archivo>
+## (augenrules --load borra todas las reglas cargadas, incluidas las wazuh_fim)
+
+## Ebro Games · Fase 5: lecturas de activos sensibles por usuarios con sesión
+## auid>=1000 y auid!=unset excluyen los servicios del sistema (incluido el escaneo de Wazuh)
+-a always,exit -F dir=/srv/ebro-games/rrhh -F perm=r -F auid>=1000 -F auid!=unset -k ebro_lectura_rrhh
+-a always,exit -F dir=/srv/ebro-games/arte/material-lanzamiento -F perm=r -F auid>=1000 -F auid!=unset -k ebro_lectura_lanzamiento
+-a always,exit -F dir=/srv/ebro-games/programacion/codigo -F perm=r -F auid>=1000 -F auid!=unset -k ebro_lectura_codigo
+## Accesos denegados (estilo CIS): cualquier apertura rechazada por permisos, por usuarios con sesión
+-a always,exit -F arch=b64 -S open,openat,openat2,creat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k ebro_acceso_denegado
+-a always,exit -F arch=b64 -S open,openat,openat2,creat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k ebro_acceso_denegado

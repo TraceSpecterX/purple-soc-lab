@@ -1,0 +1,48 @@
+<!-- Ruta: añadido al final de /var/ossec/etc/rules/local_rules.xml (manager) -->
+<!-- Ebro Games · Fase 5: lecturas y accesos denegados (claves de auditd ebro_*) -->
+<group name="ebro_games,audit,">
+
+  <rule id="100110" level="3">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^ebro_lectura_rrhh$</field>
+    <description>Ebro Games: lectura de datos de RR. HH.: $(audit.file.name) (auid $(audit.auid), euid $(audit.euid), $(audit.exe))</description>
+    <group>ebro_lectura,</group>
+  </rule>
+
+  <rule id="100111" level="3">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^ebro_lectura_lanzamiento$</field>
+    <description>Ebro Games: lectura del material de lanzamiento: $(audit.file.name) (auid $(audit.auid), euid $(audit.euid), $(audit.exe))</description>
+    <group>ebro_lectura,</group>
+  </rule>
+
+  <rule id="100112" level="3">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^ebro_lectura_codigo$</field>
+    <description>Ebro Games: lectura del código fuente: $(audit.file.name) (auid $(audit.auid), euid $(audit.euid), $(audit.exe))</description>
+    <group>ebro_lectura,</group>
+  </rule>
+
+  <rule id="100115" level="6">
+    <if_group>ebro_lectura</if_group>
+    <field name="audit.euid">^0$</field>
+    <description>Ebro Games: lectura de un activo sensible con privilegios de root: $(audit.file.name) (auid $(audit.auid))</description>
+    <mitre><id>T1005</id></mitre>
+  </rule>
+
+  <rule id="100120" level="7">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^ebro_acceso_denegado$</field>
+    <description>Ebro Games: acceso denegado a $(audit.file.name) (auid $(audit.auid), euid $(audit.euid), $(audit.exe))</description>
+    <mitre><id>T1083</id></mitre>
+    <group>ebro_acceso_denegado,</group>
+  </rule>
+
+  <rule id="100121" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100120</if_matched_sid>
+    <same_field>audit.auid</same_field>
+    <description>Ebro Games: 5 accesos denegados en 2 minutos desde la misma sesión (auid $(audit.auid)): posible búsqueda de datos</description>
+    <mitre><id>T1083</id></mitre>
+  </rule>
+
+</group>

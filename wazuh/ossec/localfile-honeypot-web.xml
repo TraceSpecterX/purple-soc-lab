@@ -1,0 +1,8 @@
+<!-- Ruta: añadido al final de /var/ossec/etc/ossec.conf (manager) -->
+<!-- Log de nginx del honeypot: formato combinado, el mismo que Apache -->
+<ossec_config>
+  <localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/honeypot/nginx-wazuh.log</location>
+  </localfile>
+</ossec_config>

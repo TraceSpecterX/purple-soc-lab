@@ -1,0 +1,17 @@
+<!-- Ebro Games · Fase 8: reglas del firewall propio (firewall.log en JSON).
+     Se añaden al final de /var/ossec/etc/rules/local_rules.xml del manager. -->
+<group name="ebro_games,firewall,">
+  <rule id="100122" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="accion">bloquear</field>
+    <field name="puerto_destino">4444</field>
+    <description>Ebro Games: firewall bloquea salida a 4444 (posible exfiltración)</description>
+  </rule>
+
+  <rule id="100123" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="accion">bloquear</field>
+    <field name="puerto_destino">80</field>
+    <description>Ebro Games: firewall bloquea HTTP desde Kali hacia el portal (puerto 80)</description>
+  </rule>
+</group>
