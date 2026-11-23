@@ -127,7 +127,7 @@ Todo el entorno es un **laboratorio aislado y de mi propiedad**, montado con fin
 **Michael Carcellé** · TraceSpecterX
 
 - 🐙 GitHub: [@TraceSpecterX](https://github.com/TraceSpecterX)
-- 💼 LinkedIn: _(añade aquí tu enlace)_
+- 💼 LinkedIn: [Michael Carcellé](https://www.linkedin.com/in/michael-carcell%C3%A9-844823347/)
 
 ---
 
