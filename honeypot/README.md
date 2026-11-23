@@ -95,6 +95,14 @@ Los logs de Cowrie (`cowrie.json`) y de nginx (`ebro-access.log`) llegan al mana
 | `100200`-`100203` | Conexión SSH, login fallido, **fuerza bruta** (10 fallos en 2 min) y login aceptado |
 | `100210`-`100214` | Credenciales en un login señuelo, acceso a la carpeta confidencial, rutas señuelo, `robots.txt` y fuerza bruta web |
 
+Durante la exposición, estas reglas generaron **647 alertas** en el SIEM:
+
+![Alertas del honeypot a lo largo del tiempo](img/wazuh-honeypot-timeline.png)
+
+![Reglas del honeypot disparándose](img/wazuh-honeypot-reglas.png)
+
+> **Un hallazgo de afinado:** la regla de fuerza bruta SSH (`100202`, 10 fallos en 2 minutos) **no llegó a dispararse ni una vez**. El motivo es interesante: Cowrie **acepta casi cualquier credencial por diseño**, así que apenas genera "logins fallidos" que contar. La fuerza bruta se ve igual en el volumen de conexiones (`100200`). Es un buen recordatorio de que una regla pensada para un servicio real no encaja tal cual sobre un honeypot permisivo: hay que afinarla al comportamiento de la fuente.
+
 ## Conclusión
 
 En apenas dos semanas, una máquina sin anunciar en ningún sitio recibió **casi 700 IPs distintas atacando por SSH** y **más de 10.000 peticiones web hostiles**, en su totalidad automatizadas. Es la demostración práctica de por qué exponer un servicio a internet sin endurecer equivale a ser escaneado y atacado en cuestión de horas.
