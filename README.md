@@ -1,4 +1,16 @@
-# 🛡️ Ebro Games — Home SOC Lab
+<p align="center">
+  <img src="assets/banner.png" alt="Ebro Games — Home SOC Lab" width="300">
+</p>
+
+<h1 align="center">🛡️ Ebro Games — Home SOC Lab</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Estado-Completado-00c48a?style=flat-square">
+  <img src="https://img.shields.io/badge/Licencia-MIT-ff2bd6?style=flat-square">
+  <img src="https://img.shields.io/badge/Plataforma-VirtualBox%20%7C%20AWS-2b90d9?style=flat-square">
+  <img src="https://img.shields.io/badge/SIEM-Wazuh-00eaff?style=flat-square">
+  <img src="https://img.shields.io/badge/Firewall-Python-ffd43b?style=flat-square">
+</p>
 
 > Laboratorio de ciberseguridad **purple team** construido desde cero sobre un escenario de empresa ficticia —**Ebro Games**, un estudio de videojuegos—. Reúne monitorización con **Wazuh**, un **firewall de host propio escrito en Python**, un **honeypot expuesto a internet en AWS** y un **pentest documentado** con matriz de detección.
 
@@ -6,10 +18,29 @@
 
 ---
 
+## 📑 Tabla de contenidos
+
+- [Resumen ejecutivo](#-resumen-ejecutivo)
+- [Objetivos](#-objetivos)
+- [Componentes del laboratorio](#️-componentes-del-laboratorio)
+- [Arquitectura](#️-arquitectura)
+- [Stack y tecnologías](#️-stack-y-tecnologías)
+- [Las piezas del lab](#-las-piezas-del-lab)
+- [Pentest purple team](#️-pentest-purple-team)
+- [Skills practicadas](#-skills-practicadas)
+- [Documentación e informes](#-documentación-e-informes)
+- [Alcance y uso autorizado](#️-alcance-y-uso-autorizado)
+- [Contacto](#-contacto)
+
+---
+
 ## 📌 Resumen ejecutivo
 
-<!-- 3-4 líneas: qué es el proyecto, qué problema simula y qué demuestra. -->
 Proyecto personal de ciberseguridad. Simula la protección de los activos críticos de un estudio de videojuegos (código fuente, un lanzamiento no anunciado y los datos de sus empleados) y mide, técnica por técnica, qué es capaz de **detectar** la defensa frente a un ataque real.
+
+> **🛠️ Herramientas:** Wazuh · auditd · Python · NFQUEUE · Scapy · iptables · Cowrie · nginx · AWS (EC2 / S3 / IAM / SSM) · nmap · gobuster · sqlmap · Burp Suite · linPEAS
+>
+> **🎯 Conceptos:** SIEM · detección basada en reglas · FIM con who-data · correlación de eventos · firewall de host · honeypots · MITRE ATT&CK · OWASP Top 10 · CVSS · purple teaming
 
 ## 🎯 Objetivos
 
@@ -33,28 +64,29 @@ El laboratorio se divide en dos zonas: una **red aislada** (`10.50.0.0/24`) dond
 
 ## 🛠️ Stack y tecnologías
 
-- **Defensa:** Wazuh 4.x · auditd · reglas propias
+- **Defensa:** Wazuh 4.x · auditd · reglas propias · FIM con who-data
 - **Firewall propio:** Python · NetfilterQueue (NFQUEUE) · Scapy · iptables
 - **Honeypot:** Cowrie · nginx · AWS EC2 / S3 / IAM / SSM
-- **Ofensiva:** nmap · gobuster · sqlmap · netcat · linpeas
+- **Ofensiva:** nmap · gobuster · sqlmap · Burp Suite · netcat · linPEAS
 - **Infra:** VirtualBox · Ubuntu Server · Kali Linux
 
-## 🔥 Firewall propio en Python
+## 🧩 Las piezas del lab
 
-<!-- Tu diferenciador. Describe el motor y los dos módulos. -->
-Motor de decisión que intercepta el tráfico vía **NFQUEUE** y bloquea según reglas (`reglas.json`). Incluye dos módulos propios:
-- **Evaluación de detecciones** — _(pendiente de ampliar)_
-- **Reconstrucción de incidentes** — _(pendiente de ampliar)_
+### 🔥 Firewall propio en Python
+Motor de decisión que intercepta el tráfico vía **NFQUEUE** y bloquea según reglas (`reglas.json`), con su propio banner y estadísticas en vivo. Incluye un auto-bloqueo que reacciona a la actividad del honeypot.
+➡️ Código y funcionamiento en [`firewall/`](firewall/).
 
-➡️ Detalle y código en [`firewall/`](firewall/).
+### 🚨 Detección con Wazuh
+Reglas propias para cazar las técnicas del escenario: ataques web, bloqueos del firewall, accesos a datos sensibles, persistencia (FIM) y actividad del honeypot. Validadas con `wazuh-logtest` y en vivo.
+➡️ Reglas y capturas del dashboard en [`wazuh/`](wazuh/).
 
-## 🚨 Detección en Wazuh
+### 🎯 Portal web vulnerable (el objetivo)
+El portal corporativo ficticio, deliberadamente vulnerable (SQLi, command injection, path traversal, LFI y XSS), al estilo de un DVWA pero con un escenario propio.
+➡️ Código y vulnerabilidades en [`portal/`](portal/).
 
-Reglas propias para cazar las técnicas del escenario (escaneos, inyecciones web, accesos a datos, actividad del honeypot). _(Listado de reglas y qué detecta cada una → [`wazuh/`](wazuh/).)_
-
-## 🍯 Honeypot en AWS
-
-Honeypot Cowrie (SSH) + web señuelo, **expuesto a internet durante 2 semanas**. Se publican únicamente **estadísticas agregadas** del tráfico recibido. _(Detalle → [`docs/honeypot-aws.md`](docs/honeypot-aws.md).)_
+### 🍯 Honeypot en AWS
+Honeypot Cowrie (SSH) + web señuelo, **expuesto a internet 2 semanas**. Casi 700 IPs atacando por SSH y más de 10.000 peticiones web hostiles, todas automatizadas. Se publican únicamente **estadísticas agregadas**.
+➡️ Estadísticas y análisis en [`honeypot/`](honeypot/).
 
 ## ⚔️ Pentest purple team
 
@@ -70,24 +102,33 @@ Auditoría de caja gris del portal, con cada técnica mapeada a **MITRE ATT&CK**
 
 ➡️ Informes completos en [`informes/`](informes/).
 
-## 📊 Resultados y matriz de detección
+## 🧠 Skills practicadas
 
-<!-- Resumen de qué vio y qué NO vio la defensa (huecos). -->
-_(Pendiente: resumen de la matriz purple completa + capturas del dashboard.)_
+- **Despliegue y operación de un SIEM** (Wazuh): reglas propias, FIM con who-data, correlación.
+- **Desarrollo de tooling defensivo** en Python: motor de firewall con NFQUEUE.
+- **Detección de ataques web**: SQLi, command injection, LFI, path traversal y XSS.
+- **Threat hunting y respuesta**: triaje de alertas y matriz de detección ataque ↔ defensa.
+- **Honeypots y análisis de tráfico** de atacantes en la nube (AWS).
+- **Pentest purple team**: explotación + mapeo a MITRE ATT&CK / OWASP / CVSS.
+- **Hardening y troubleshooting** de sistemas Linux.
 
 ## 📑 Documentación e informes
 
 - 📄 **Informe técnico** — hallazgos con CVSS, OWASP y evidencias.
 - 📄 **Informe ejecutivo** — resumen para dirección.
-
-## 🧠 Lecciones aprendidas / mejoras futuras
-
-_(Pendiente: 3-5 aprendizajes + próximos pasos.)_
+- 📂 **Documentación de fases** — montaje del lab, escenarios de ataque y detección.
 
 ## ⚠️ Alcance y uso autorizado
 
 Todo el entorno es un **laboratorio aislado y de mi propiedad**, montado con fines educativos. Ebro Games, sus empleados y sus datos son **ficticios**. Las técnicas ofensivas se ejecutaron únicamente sobre máquinas propias y dentro del alcance acordado.
 
+## 📫 Contacto
+
+**Michael Carcellé** · TraceSpecterX
+
+- 🐙 GitHub: [@TraceSpecterX](https://github.com/TraceSpecterX)
+- 💼 LinkedIn: _(añade aquí tu enlace)_
+
 ---
 
-_Autor: **Michael Carcellé** (TraceSpecterX) · Proyecto personal de ciberseguridad._
+<p align="center"><sub>Proyecto personal de ciberseguridad · Ebro Games — Home SOC Lab</sub></p>
