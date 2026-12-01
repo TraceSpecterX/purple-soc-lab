@@ -1,24 +1,19 @@
-# 📑 Informes
+# 📑 Informe de auditoría
 
-Los dos entregables del pentest, cada uno pensado para un público distinto. Es la misma auditoría contada en dos registros: uno técnico y uno de negocio.
+[`Informe_Pentest_Ebro_Games.pdf`](Informe_Pentest_Ebro_Games.pdf)
 
-## 📄 Informe técnico
+Un único documento que cuenta la auditoría de caja gris del portal de Ebro Games en dos niveles de lectura: uno para dirección y otro para el equipo técnico.
 
-[`Informe_Tecnico_Ebro_Games.pdf`](Informe_Tecnico_Ebro_Games.pdf)
+| Apartado | Contenido |
+|---|---|
+| **1. Introducción** | Objetivo del proyecto y resultado de la prueba. |
+| **2. Informe ejecutivo** | Alcance y reglas de enganche, resumen de riesgo por criticidad, impacto de negocio, ataques más probables y plan de acción priorizado. |
+| **3. Informe técnico** | Metodología y herramientas, entorno y **hallazgos H-01 a H-09**, cada uno con **CVSS 3.1**, **OWASP Top 10:2025**, **MITRE ATT&CK** y remediación. |
+| **4. Conclusión general** | Qué se consiguió, qué resistió y qué hay que corregir primero. |
+| **5. Anexos** | Cadena de ataque paso a paso con las capturas como evidencia y referencias. |
 
-El informe completo para un equipo de seguridad. Incluye:
-- **Alcance y metodología** del pentest.
-- **Hallazgos** uno a uno (SQLi, command injection, LFI/path traversal, XSS, exposición de datos sensibles), cada uno con su **CVSS 3.1**, su categoría **OWASP Top 10** y la evidencia.
-- **Explotación y post-explotación**: reverse shell, enumeración, persistencia y exfiltración.
-- **Matriz purple team** (ataque ↔ detección) con los huecos de visibilidad.
-- **Recomendaciones** de remediación priorizadas.
-
-## 📄 Informe ejecutivo
-
-[`Informe_Ejecutivo_Ebro_Games.pdf`](Informe_Ejecutivo_Ebro_Games.pdf)
-
-La versión corta para dirección, **sin tecnicismos**. Traduce los hallazgos a riesgo de negocio (protección del código, del lanzamiento no anunciado y de los datos de empleados / RGPD), con un **scorecard** de estado y una llamada a la acción clara: qué aprobar y por qué.
+**Resumen:** 8 hallazgos explotables (1 crítico, 4 altos, 2 medios, 1 bajo) y 1 punto fuerte (no se consiguió `root`). La medición purple team muestra qué detectó la defensa (Wazuh y el firewall propio) y dónde quedan huecos de visibilidad.
 
 ---
 
-> Ambos informes usan datos **ficticios** de Ebro Games y las contraseñas aparecen **enmascaradas**. Son material de portfolio, no una auditoría de una empresa real.
+> Proyecto personal de portfolio. Ebro Games, sus empleados y sus datos son **ficticios**, y las contraseñas y sesiones aparecen **ofuscadas** en las capturas. No es una auditoría de una empresa real.

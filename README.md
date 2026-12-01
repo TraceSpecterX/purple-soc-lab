@@ -90,17 +90,17 @@ Honeypot Cowrie (SSH) + web señuelo, **expuesto a internet 2 semanas**. Casi 70
 
 ## ⚔️ Pentest purple team
 
-Auditoría de caja gris del portal, con cada técnica mapeada a **MITRE ATT&CK**, **OWASP Top 10** y **CVSS**, y cruzada con la detección de la defensa.
+Auditoría de caja gris del portal, con cada técnica mapeada a **MITRE ATT&CK**, **OWASP Top 10:2025** y **CVSS 3.1**, y cruzada con la detección de la defensa.
 
 | # | Técnica | OWASP | Severidad | ¿Detectado? |
 |---|---|---|---|---|
-| F-02 | Inyección SQL (login) | A03 | 🔴 Crítico | ⚠️ Parcial |
-| F-04 | Inyección de comandos | A03 | 🟠 Alto | ✅ |
-| F-05 | Path traversal / LFI | A01 | 🟠 Alto | ✅ |
-| F-06 | XSS reflejado | A03 | 🟡 Medio | ✅ |
-| F-09 | Exposición de datos sensibles | A01 | 🟠 Alto | ❌ |
+| H-02 | Inyección SQL (login) | A05 | 🔴 Crítico | ⚠️ Parcial |
+| H-04 | Inyección de comandos | A05 | 🟠 Alto | ✅ |
+| H-05 | Path traversal / LFI | A01 | 🟠 Alto | ✅ |
+| H-06 | XSS reflejado | A05 | 🟡 Medio | ✅ |
+| H-09 | Exposición de datos sensibles | A01 | 🟠 Alto | ❌ |
 
-➡️ Informes completos en [`informes/`](informes/).
+➡️ Informe completo (ejecutivo + técnico + anexos con evidencias) en [`informes/`](informes/).
 
 ## 🧠 Skills practicadas
 
@@ -114,8 +114,7 @@ Auditoría de caja gris del portal, con cada técnica mapeada a **MITRE ATT&CK**
 
 ## 📑 Documentación e informes
 
-- 📄 **Informe técnico** — hallazgos con CVSS, OWASP y evidencias.
-- 📄 **Informe ejecutivo** — resumen para dirección.
+- 📄 **[Informe de auditoría](informes/Informe_Pentest_Ebro_Games.pdf)** — un único documento con la parte ejecutiva para dirección, la parte técnica (hallazgos H-01…H-09 con CVSS, OWASP Top 10:2025 y MITRE ATT&CK) y la cadena de ataque con capturas.
 - 📂 **Documentación de fases** — montaje del lab, escenarios de ataque y detección.
 
 ## ⚠️ Alcance y uso autorizado
